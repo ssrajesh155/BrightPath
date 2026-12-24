@@ -18,7 +18,7 @@ import { WaterDemoPage } from '../pages/WaterDemoPage';
 
 export function AppRouter() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <div className="flex min-h-screen flex-col bg-white text-[#134E4A]">
         <Navbar />
         <main className="flex-1">

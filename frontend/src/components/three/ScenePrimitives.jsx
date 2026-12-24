@@ -12,16 +12,16 @@ export function MathPedestal3D({ radius = 2.85, y = -1.62 }) {
       <mesh receiveShadow>
         <cylinderGeometry args={[radius, radius * 1.06, 0.14, 48]} />
         <meshPhysicalMaterial
-          color="#BAE6FD"
-          roughness={0.22}
-          metalness={0.18}
+          color="#0F766E"
+          roughness={0.28}
+          metalness={0.22}
           clearcoat={0.75}
-          clearcoatRoughness={0.15}
+          clearcoatRoughness={0.18}
         />
       </mesh>
       <mesh position={[0, 0.075, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[radius, 0.025, 12, 64]} />
-        <meshStandardMaterial color="#38BDF8" emissive="#0EA5E9" emissiveIntensity={0.35} roughness={0.2} />
+        <torusGeometry args={[radius, 0.03, 12, 64]} />
+        <meshStandardMaterial color="#10B981" emissive="#10B981" emissiveIntensity={0.45} roughness={0.2} />
       </mesh>
     </group>
   );

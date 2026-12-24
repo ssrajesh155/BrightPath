@@ -72,9 +72,9 @@
 }
 
 .bp-stage-box {
-  background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #ECFDF5 62%, #D1FAE5 100%);
+  background: radial-gradient(circle at 50% 38%, #D9ECEA 0%, #A9CECA 58%, #7CAEAA 100%);
   border: 1px solid var(--bp-mint-border);
-  box-shadow: 0 10px 30px -10px rgba(15, 118, 110, 0.14);
+  box-shadow: 0 10px 30px -10px rgba(15, 118, 110, 0.16);
 }
 
 .bp-btn-primary {

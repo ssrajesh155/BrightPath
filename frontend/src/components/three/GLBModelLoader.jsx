@@ -7,7 +7,7 @@ let cachedExported = null;
 function getExportedModels() {
   if (cachedExported) return Promise.resolve(cachedExported);
   if (!manifestPromise) {
-    manifestPromise = fetch('/models/manifest.json')
+    manifestPromise = fetch(`${import.meta.env.BASE_URL}models/manifest.json`)
       .then((r) => (r.ok ? r.json() : { exported: [] }))
       .then((data) => {
         cachedExported = new Set(data.exported || []);

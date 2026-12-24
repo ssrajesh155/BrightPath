@@ -29,12 +29,12 @@ class PostFxBoundary extends Component {
  */
 export function LightSceneCanvas({
   children,
-  cameraPosition = [0, 1.55, 6.4],
-  closeupPosition = [0.65, 1.05, 3.8],
-  fov = 40,
+  cameraPosition = [0, 1.25, 7.3],
+  closeupPosition = [0.65, 1.0, 4.2],
+  fov = 42,
   className = 'h-[400px] w-full sm:h-[480px]',
   minDistance = 2.6,
-  maxDistance = 11.5,
+  maxDistance = 12.5,
   captionsEnabled = true,
   onToggleCaptions,
 }) {
@@ -129,10 +129,10 @@ export function LightSceneCanvas({
 
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.75, 0]} receiveShadow>
           <planeGeometry args={[24, 18]} />
-          <meshStandardMaterial color="#ECFDF5" roughness={0.85} metalness={0.02} transparent opacity={0.55} />
+          <meshStandardMaterial color="#87B0AC" roughness={0.82} metalness={0.05} transparent opacity={0.68} />
         </mesh>
         {quality === 'high' && (
-          <gridHelper args={[16, 16, '#A7F3D0', '#D1FAE5']} position={[0, -1.74, 0]} />
+          <gridHelper args={[16, 16, '#5E8A86', '#74A09C']} position={[0, -1.74, 0]} />
         )}
 
         <Suspense fallback={null}>{children}</Suspense>

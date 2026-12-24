@@ -6,10 +6,16 @@ import { GLBModelLoader } from '../../../components/three/GLBModelLoader';
  */
 export function LaboratoryEnvironment({ position = [-1.45, -1.68, 0] }) {
   const proceduralBench = (
-    <mesh position={position} receiveShadow>
-      <boxGeometry args={[3.2, 0.12, 2.2]} />
-      <meshStandardMaterial color="#D6B892" roughness={0.65} />
-    </mesh>
+    <group position={position}>
+      <mesh receiveShadow castShadow>
+        <boxGeometry args={[3.4, 0.14, 2.3]} />
+        <meshPhysicalMaterial color="#A67C52" roughness={0.55} clearcoat={0.25} />
+      </mesh>
+      <mesh position={[0, -0.075, 0]}>
+        <boxGeometry args={[3.46, 0.04, 2.36]} />
+        <meshStandardMaterial color="#134E4A" metalness={0.35} roughness={0.4} />
+      </mesh>
+    </group>
   );
 
   return (

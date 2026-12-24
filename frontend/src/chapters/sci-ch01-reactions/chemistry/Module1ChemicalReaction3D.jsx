@@ -124,114 +124,113 @@ export function Module1ChemicalReaction3D({ currentStep = 0, onSelectPart }) {
   };
 
   return (
-    <group position={[0, -0.05, 0]}>
+    <group position={[0, -0.22, 0]}>
       {/* LEFT SIDE: Realistic 3D Laboratory Apparatus (Figure 1.1) */}
       <group position={[-1.45, 0, 0]}>
-        <LaboratoryEnvironment position={[0, -1.68, 0]} />
+        <LaboratoryEnvironment position={[0, -1.48, 0]} />
 
         {/* Bunsen Burner */}
         <group
-          position={[-0.7, -0.25, 0]}
+          position={[-0.7, -0.1, 0]}
           onPointerOver={() => setHovered('burner')}
           onPointerOut={() => setHovered(null)}
           onClick={select('burner')}
         >
           <GLBModelLoader
             url="/models/equipment/bunsen_burner.glb"
-            position={[0, -1.4, 0]}
-            fallback={<BunsenBurner3D position={[0, -1.0, 0]} lit={burnerLit} />}
+            position={[0, -1.3, 0]}
+            fallback={<BunsenBurner3D position={[0, -0.95, 0]} lit={burnerLit} />}
           />
         </group>
 
-        {/* Glass Watch-Glass */}
+        {/* Teal-Rimmed Glass Watch-Glass */}
         <group
-          position={[0.65, -1.48, 0]}
+          position={[0.68, -1.3, 0]}
           onPointerOver={() => setHovered('watchglass')}
           onPointerOut={() => setHovered(null)}
           onClick={select('watchglass')}
         >
           <mesh receiveShadow>
-            <cylinderGeometry args={[0.72, 0.42, 0.14, 32]} />
+            <cylinderGeometry args={[0.74, 0.44, 0.15, 32]} />
             <meshPhysicalMaterial
-              color="#E0F2FE"
-              roughness={0.1}
-              transmission={0.55}
+              color="#38BDF8"
+              roughness={0.12}
+              transmission={0.35}
               transparent
-              opacity={0.75}
+              opacity={0.78}
             />
           </mesh>
+          <mesh position={[0, 0.075, 0]} rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[0.74, 0.024, 12, 36]} />
+            <meshStandardMaterial color="#0F766E" roughness={0.25} />
+          </mesh>
           {productFormed && (
-            <mesh ref={ashRef} position={[0, 0.08, 0]} castShadow>
-              <coneGeometry args={[0.38, 0.2, 20]} />
-              <meshStandardMaterial color="#F8FAFC" roughness={0.85} />
+            <mesh ref={ashRef} position={[0, 0.09, 0]} castShadow>
+              <coneGeometry args={[0.38, 0.22, 20]} />
+              <meshStandardMaterial color="#FFFFFF" roughness={0.8} />
             </mesh>
           )}
         </group>
 
         {/* Stainless Tongs + Magnesium Ribbon + Combustion Sparks */}
         <group
-          position={[-0.1, 0.35, 0]}
-          rotation={[0, 0, -0.38]}
+          position={[-0.12, -0.05, 0]}
+          rotation={[0, 0, -0.34]}
           onPointerOver={() => setHovered('ribbon')}
           onPointerOut={() => setHovered(null)}
           onClick={select('ribbon')}
         >
           <mesh position={[-0.65, 0.05, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
-            <cylinderGeometry args={[0.035, 0.035, 1.4, 12]} />
-            <meshStandardMaterial color="#64748B" metalness={0.85} roughness={0.25} />
+            <cylinderGeometry args={[0.04, 0.04, 1.35, 12]} />
+            <meshStandardMaterial color="#334155" metalness={0.82} roughness={0.25} />
           </mesh>
           <mesh position={[0.25, 0, 0]} castShadow>
-            <boxGeometry args={[0.85, 0.055, 0.16]} />
-            <meshStandardMaterial
-              color={isCleaned ? '#E2E8F0' : '#94A3B8'}
-              metalness={0.85}
-              roughness={isCleaned ? 0.18 : 0.65}
+            <boxGeometry args={[0.85, 0.065, 0.18]} />
+            <meshPhysicalMaterial
+              color={isCleaned ? '#64748B' : '#475569'}
+              metalness={0.82}
+              roughness={isCleaned ? 0.16 : 0.62}
+              clearcoat={0.7}
             />
           </mesh>
 
           {reacting && (
             <mesh ref={flashRef} position={[0.68, -0.02, 0]}>
-              <sphereGeometry args={[0.2, 18, 18]} />
-              <meshBasicMaterial color="#FFFFFF" />
+              <sphereGeometry args={[0.22, 18, 18]} />
+              <meshBasicMaterial color="#FEF08A" />
             </mesh>
           )}
           <CombustionSparks3D position={[0.68, -0.02, 0]} active={reacting} count={32} color="#F59E0B" />
         </group>
 
-        {/* Golden Radial Callout Pointers */}
-        <Line points={[[-0.7, -0.75, 0], [-1.55, -0.55, 0]]} color="#FACC15" lineWidth={2} />
-        <Html position={[-1.65, -0.5, 0]} center distanceFactor={9} style={{ pointerEvents: 'none' }}>
+        {/* Golden Radial Callout Pointers (Well within top/bottom bounds) */}
+        <Line points={[[-0.7, -0.65, 0], [-1.52, -0.45, 0]]} color="#FACC15" lineWidth={2.2} />
+        <Html position={[-1.65, -0.4, 0]} center distanceFactor={9} style={{ pointerEvents: 'none' }}>
           <span
-            className={`whitespace-nowrap rounded-lg px-2 py-0.5 text-[10px] font-bold shadow-sm ${
-              hovered === 'burner'
-                ? 'bg-sky-700 text-white'
-                : 'bg-slate-900/70 text-white backdrop-blur-sm'
+            className={`whitespace-nowrap rounded-lg px-2.5 py-0.5 text-[10px] font-bold shadow ${
+              hovered === 'burner' ? 'bg-[#0F766E] text-white' : 'bg-[#134E4A]/90 text-white'
             }`}
           >
             Bunsen Burner {burnerLit ? '(+ Heat 🔥)' : ''}
           </span>
         </Html>
 
-        <Line points={[[0.15, 0.45, 0], [0.55, 1.2, 0]]} color="#FACC15" lineWidth={2} />
-        <Html position={[0.65, 1.32, 0]} center distanceFactor={9} style={{ pointerEvents: 'none' }}>
+        <Line points={[[0.12, 0.05, 0], [0.45, 0.78, 0]]} color="#FACC15" lineWidth={2.2} />
+        <Html position={[0.55, 0.92, 0]} center distanceFactor={9} style={{ pointerEvents: 'none' }}>
           <span
-            className={`whitespace-nowrap rounded-lg px-2 py-0.5 text-[10px] font-bold shadow-sm ${
-              hovered === 'ribbon'
-                ? 'bg-sky-700 text-white'
-                : 'bg-slate-900/70 text-white backdrop-blur-sm'
+            className={`whitespace-nowrap rounded-lg px-2.5 py-0.5 text-[10px] font-bold shadow ${
+              hovered === 'ribbon' ? 'bg-[#0F766E] text-white' : 'bg-[#134E4A]/90 text-white'
             }`}
           >
             Mg Ribbon {reacting ? '✨ Burning!' : '(Cleaned)'}
           </span>
         </Html>
 
-        <Line points={[[0.85, -1.4, 0], [1.35, -1.0, 0]]} color="#FACC15" lineWidth={2} />
-        <Html position={[1.45, -0.92, 0]} center distanceFactor={9} style={{ pointerEvents: 'none' }}>
+        <Line points={[[0.85, -1.25, 0], [1.28, -0.82, 0]]} color="#FACC15" lineWidth={2.2} />
+        <Html position={[1.4, -0.74, 0]} center distanceFactor={9} style={{ pointerEvents: 'none' }}>
           <span
-            className={`whitespace-nowrap rounded-lg px-2 py-0.5 text-[10px] font-bold shadow-sm ${
-              hovered === 'watchglass'
-                ? 'bg-sky-700 text-white'
-                : 'bg-slate-900/70 text-white backdrop-blur-sm'
+            className={`whitespace-nowrap rounded-lg px-2.5 py-0.5 text-[10px] font-bold shadow ${
+              hovered === 'watchglass' ? 'bg-[#0F766E] text-white' : 'bg-[#134E4A]/90 text-white'
             }`}
           >
             {productFormed ? 'White MgO Ash Collected' : 'Watch-Glass'}
@@ -241,13 +240,13 @@ export function Module1ChemicalReaction3D({ currentStep = 0, onSelectPart }) {
 
       {/* RIGHT SIDE: Continuous Conserved 4-Atom Molecular Stage */}
       <group
-        position={[1.65, 0.1, 0]}
+        position={[1.65, 0.05, 0]}
         onPointerOver={() => setHovered('molecules')}
         onPointerOut={() => setHovered(null)}
         onClick={select('molecules')}
       >
-        <Html position={[0, 1.48, 0]} center distanceFactor={9} style={{ pointerEvents: 'none' }}>
-          <span className="whitespace-nowrap rounded-full bg-slate-900/75 px-3 py-1 text-[11px] font-bold text-white shadow-sm backdrop-blur-sm">
+        <Html position={[0, 1.22, 0]} center distanceFactor={9} style={{ pointerEvents: 'none' }}>
+          <span className="whitespace-nowrap rounded-full bg-[#134E4A]/90 px-3 py-1 text-[11px] font-bold text-white shadow-sm backdrop-blur-sm">
             {currentStep === 0 && 'Added: 2 Mg + 1 O₂ (O=O bonded)'}
             {currentStep === 1 && 'Added Heat: O=O bond stretches!'}
             {currentStep === 2 && 'Change: O=O breaks → joining Mg!'}

@@ -19,12 +19,16 @@ export function CombinationBeaker3D({ mode = 'exothermic', reacted = true }) {
         <mesh position={[0, 0.15, 0]}>
           <cylinderGeometry args={[1.05, 1.0, 2.0, 32, 1, true]} />
           <meshPhysicalMaterial
-            color="#BAE6FD"
+            color="#38BDF8"
             transparent
-            opacity={0.22}
+            opacity={0.34}
             roughness={0.08}
-            transmission={0.6}
+            transmission={0.35}
           />
+        </mesh>
+        <mesh position={[0, 1.15, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[1.05, 0.03, 12, 36]} />
+          <meshStandardMaterial color="#0284C7" roughness={0.25} />
         </mesh>
         {/* Liquid Solution inside */}
         <mesh position={[0, -0.22, 0]}>
@@ -58,14 +62,14 @@ export function CombinationBeaker3D({ mode = 'exothermic', reacted = true }) {
           <meshStandardMaterial color={mercuryColor} emissive={mercuryColor} emissiveIntensity={0.7} />
         </mesh>
         <Html position={[0, 1.15, 0]} center distanceFactor={9} style={{ pointerEvents: 'none' }}>
-          <span className="whitespace-nowrap rounded-lg border border-slate-700 bg-slate-950/90 px-2.5 py-0.5 font-mono text-xs font-bold text-white">
+          <span className="whitespace-nowrap rounded-lg bg-[#134E4A]/90 px-2.5 py-0.5 font-mono text-xs font-bold text-white shadow">
             {tempLabel}
           </span>
         </Html>
       </group>
 
       <Html position={[0, -1.55, 0]} center distanceFactor={9} style={{ pointerEvents: 'none' }}>
-        <div className="whitespace-nowrap rounded-xl border border-amber-400/40 bg-slate-950/95 px-4 py-1.5 font-mono text-xs font-bold text-amber-200">
+        <div className="whitespace-nowrap rounded-xl bg-[#0F766E] px-4 py-1.5 font-mono text-xs font-bold text-white shadow">
           {isEndo
             ? 'Ba(OH)₂ + 2NH₄Cl → Endothermic (Absorbs Heat)'
             : 'CaO(s) + H₂O(l) → Ca(OH)₂(aq) + Heat (Combination!)'}
@@ -312,7 +316,7 @@ export function DoubleDisplacement3D({ mixed = true, color = '#F8FAFC', formulaT
       )}
 
       <Html position={[0, -1.5, 0]} center distanceFactor={9} style={{ pointerEvents: 'none' }}>
-        <div className="whitespace-nowrap rounded-xl border border-violet-400/50 bg-slate-950/95 px-4 py-1.5 font-mono text-xs font-bold text-violet-200">
+        <div className="whitespace-nowrap rounded-xl bg-[#0F766E] px-4 py-1.5 font-mono text-xs font-bold text-white shadow">
           {mixed ? `${formulaText} (Precipitate settled ↓)` : 'Mix two clear aqueous solutions…'}
         </div>
       </Html>
@@ -347,7 +351,7 @@ export function CopperRedoxDish3D({ stage = 'oxidised' }) {
       {isOxidised && <Bond3D start={[-0.45, 0.55, 0]} end={[0.45, 0.55, 0]} double />}
 
       <Html position={[0, -1.75, 0]} center distanceFactor={9} style={{ pointerEvents: 'none' }}>
-        <div className="whitespace-nowrap rounded-xl border border-pink-400/50 bg-slate-950/95 px-4 py-1.5 font-mono text-xs font-bold text-pink-200">
+        <div className="whitespace-nowrap rounded-xl bg-[#134E4A] px-4 py-1.5 font-mono text-xs font-bold text-white shadow">
           {isOxidised ? '2Cu + O₂ → 2CuO (Black coating formed!)' : 'CuO + H₂ → Cu + H₂O (Brown copper returns!)'}
         </div>
       </Html>
@@ -393,7 +397,7 @@ export function CorrosionRust3D({ painted = false }) {
       </group>
 
       <Html position={[0, -1.25, 0]} center distanceFactor={9} style={{ pointerEvents: 'none' }}>
-        <div className="whitespace-nowrap rounded-xl border border-amber-400/50 bg-slate-950/95 px-4 py-1.5 font-mono text-xs font-bold text-amber-200">
+        <div className="whitespace-nowrap rounded-xl bg-[#134E4A] px-4 py-1.5 font-mono text-xs font-bold text-white shadow">
           {painted
             ? 'Painted Iron: O₂ & moisture blocked — NO Rust ✓'
             : 'Exposed Iron + O₂ + H₂O → Reddish-brown Rust (Fe₂O₃·xH₂O)'}
@@ -431,7 +435,7 @@ export function RancidityPack3D({ nitrogenFlushed = true }) {
       )}
 
       <Html position={[0, -1.5, 0]} center distanceFactor={9} style={{ pointerEvents: 'none' }}>
-        <div className="whitespace-nowrap rounded-xl border border-teal-400/50 bg-slate-950/95 px-4 py-1.5 font-mono text-xs font-bold text-teal-200">
+        <div className="whitespace-nowrap rounded-xl bg-[#0F766E] px-4 py-1.5 font-mono text-xs font-bold text-white shadow">
           {nitrogenFlushed
             ? 'Flushed with N₂ Gas: Oxygen kept out → Chips stay fresh!'
             : 'Exposed to O₂: Fats oxidise → Rancid smell & taste!'}

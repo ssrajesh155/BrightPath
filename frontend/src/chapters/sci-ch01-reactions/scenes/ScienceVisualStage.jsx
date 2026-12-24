@@ -54,7 +54,7 @@ export function ScienceVisualStage({
   className = 'h-[390px] w-full sm:h-[470px]',
 }) {
   let content = null;
-  const cameraPosition = [0, 1.35, 6.4];
+  const cameraPosition = [0, 1.05, 7.6];
 
   switch (visualType) {
     case 'water-demo':
