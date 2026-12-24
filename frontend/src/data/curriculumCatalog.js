@@ -1,0 +1,166 @@
+/**
+ * Full BrightPath academic hierarchy:
+ * Home → Classes → Subjects → Mathematics Chapters → Chapter Detail (Topics + Exercises + Questions)
+ */
+export const CLASSES_CATALOG = [
+  {
+    id: 'class-6',
+    number: 6,
+    label: 'Class 6',
+    status: 'upcoming',
+    tagline: 'Foundation numbers, fractions, shapes & basic algebra.',
+    subjectsCount: 4,
+  },
+  {
+    id: 'class-7',
+    number: 7,
+    label: 'Class 7',
+    status: 'upcoming',
+    tagline: 'Integers, triangles, congruence & rational operations.',
+    subjectsCount: 4,
+  },
+  {
+    id: 'class-8',
+    number: 8,
+    label: 'Class 8',
+    status: 'upcoming',
+    tagline: 'Squares, cubes, mensuration & linear equations.',
+    subjectsCount: 4,
+  },
+  {
+    id: 'class-9',
+    number: 9,
+    label: 'Class 9',
+    status: 'upcoming',
+    tagline: 'Number systems, polynomials, geometry & probability.',
+    subjectsCount: 5,
+  },
+  {
+    id: 'class-10',
+    number: 10,
+    label: 'Class 10',
+    status: 'live',
+    tagline: 'Board exam focused 3D learning. Chapter 1: Real Numbers is live now!',
+    subjectsCount: 5,
+    highlight: 'Mathematics Live',
+  },
+  {
+    id: 'class-11',
+    number: 11,
+    label: 'Class 11',
+    status: 'upcoming',
+    tagline: 'Sets, trigonometry, calculus basics & 3D coordinate geometry.',
+    subjectsCount: 5,
+  },
+  {
+    id: 'class-12',
+    number: 12,
+    label: 'Class 12',
+    status: 'upcoming',
+    tagline: 'Vectors, 3D geometry, matrices & integral calculus.',
+    subjectsCount: 5,
+  },
+];
+
+export const CLASS_10_SUBJECTS = [
+  {
+    slug: 'mathematics',
+    name: 'Mathematics',
+    status: 'live',
+    accent: '#22D3EE',
+    chaptersTotal: 15,
+    chaptersLive: 1,
+    description:
+      'Chapter-wise simple English explanations, interactive 3D visual models, and complete step-by-step NCERT exercise solutions.',
+    highlights: ['Chapter 1: Real Numbers LIVE', '5 Interactive 3D Topics', '46 Verified Exercise Items'],
+  },
+  {
+    slug: 'science',
+    name: 'Science',
+    status: 'live',
+    accent: '#10B981',
+    chaptersTotal: 16,
+    chaptersLive: 1,
+    description: 'Interactive 3D molecular models, balancing atom counters, and laboratory reactions.',
+    highlights: ['Chapter 1: Chemical Reactions LIVE', 'CPK 3D Atom Models', 'Step-Synced Reactions'],
+  },
+  {
+    slug: 'social-science',
+    name: 'Social Science',
+    status: 'upcoming',
+    accent: '#F59E0B',
+    chaptersTotal: 22,
+    chaptersLive: 0,
+    description: 'Interactive maps, history timelines, civics flows & economics visuals.',
+    highlights: ['Planned'],
+  },
+  {
+    slug: 'english',
+    name: 'English',
+    status: 'upcoming',
+    accent: '#A78BFA',
+    chaptersTotal: 18,
+    chaptersLive: 0,
+    description: 'Simple chapter summaries, grammar drills & writing guides.',
+    highlights: ['Planned'],
+  },
+  {
+    slug: 'hindi',
+    name: 'Hindi',
+    status: 'upcoming',
+    accent: '#F43F5E',
+    chaptersTotal: 17,
+    chaptersLive: 0,
+    description: 'Clear explanations, poetic meanings & NCERT Q&A helpers.',
+    highlights: ['Planned'],
+  },
+];
+
+export const CLASS_10_MATHS_CHAPTERS = [
+  {
+    number: 1,
+    slug: 'real-numbers',
+    title: 'Real Numbers',
+    status: 'live',
+    accent: '#22D3EE',
+    topicsCount: 5,
+    exercisesCount: 9,
+    questionsCount: 94,
+    summary:
+      'Euclid’s Division Lemma, prime factorisation, HCF & LCM, irrational proofs, decimals — plus all NCERT Exemplar MCQs, reasoning & proofs in 3D.',
+  },
+  { number: 2, slug: 'polynomials', title: 'Polynomials', status: 'upcoming', accent: '#6366F1', summary: 'Zeros of polynomials, graphs & coefficient relationships.' },
+  { number: 3, slug: 'linear-equations', title: 'Pair of Linear Equations in Two Variables', status: 'upcoming', accent: '#A78BFA', summary: 'Graphical, substitution & elimination solving.' },
+  { number: 4, slug: 'quadratic-equations', title: 'Quadratic Equations', status: 'upcoming', accent: '#F43F5E', summary: 'Roots, factorisation, quadratic formula & nature of roots.' },
+  { number: 5, slug: 'arithmetic-progressions', title: 'Arithmetic Progressions', status: 'upcoming', accent: '#F59E0B', summary: 'Patterns, nth term & sum of first n terms.' },
+  { number: 6, slug: 'triangles', title: 'Triangles', status: 'upcoming', accent: '#10B981', summary: 'Similarity, BPT theorem & area ratios in 3D.' },
+  { number: 7, slug: 'coordinate-geometry', title: 'Coordinate Geometry', status: 'upcoming', accent: '#38BDF8', summary: 'Distance, section & midpoint formulas on 3D axes.' },
+  { number: 8, slug: 'trigonometry', title: 'Introduction to Trigonometry', status: 'upcoming', accent: '#818CF8', summary: 'Ratios, special angles & identities.' },
+  { number: 9, slug: 'applications-of-trigonometry', title: 'Some Applications of Trigonometry', status: 'upcoming', accent: '#F472B6', summary: 'Heights, distances & angle of elevation in 3D.' },
+  { number: 10, slug: 'circles', title: 'Circles', status: 'upcoming', accent: '#34D399', summary: 'Tangents & radius perpendicularity proofs.' },
+  { number: 11, slug: 'constructions', title: 'Constructions', status: 'upcoming', accent: '#FBBF24', summary: 'Step-by-step compass & ruler animations.' },
+  { number: 12, slug: 'areas-related-to-circles', title: 'Areas Related to Circles', status: 'upcoming', accent: '#22D3EE', summary: 'Sectors, segments & shaded combinations.' },
+  { number: 13, slug: 'surface-areas-and-volumes', title: 'Surface Areas and Volumes', status: 'upcoming', accent: '#FB7185', summary: 'Cones, cylinders, spheres & frustums in full 3D.' },
+  { number: 14, slug: 'statistics', title: 'Statistics', status: 'upcoming', accent: '#A78BFA', summary: 'Mean, median, mode & cumulative frequency.' },
+  { number: 15, slug: 'probability', title: 'Probability', status: 'upcoming', accent: '#10B981', summary: 'Coins, dice & card experiments animated.' },
+];
+
+export const CLASS_10_SCIENCE_CHAPTERS = [
+  {
+    number: 1,
+    slug: 'chemical-reactions-and-equations',
+    title: 'Chemical Reactions and Equations',
+    status: 'live',
+    accent: '#10B981',
+    topicsCount: 9,
+    questionsCount: 42,
+    summary:
+      'Watch 3D atoms rearrange with conservation of mass, balance equations interactively, and explore combination, decomposition, displacement, redox, corrosion & rancidity.',
+  },
+  { number: 2, slug: 'acids-bases-and-salts', title: 'Acids, Bases and Salts', status: 'upcoming', accent: '#22D3EE', summary: 'pH scale, indicators & ionisation in 3D.' },
+  { number: 3, slug: 'metals-and-non-metals', title: 'Metals and Non-metals', status: 'upcoming', accent: '#F59E0B', summary: 'Reactivity series, ionic bonding & metallurgy.' },
+  { number: 4, slug: 'carbon-and-its-compounds', title: 'Carbon and its Compounds', status: 'upcoming', accent: '#A78BFA', summary: 'Covalent 3D hydrocarbons & functional groups.' },
+  { number: 6, slug: 'life-processes', title: 'Life Processes', status: 'upcoming', accent: '#EC4899', summary: 'Heart, nephron & photosynthesis in 3D.' },
+  { number: 10, slug: 'light-reflection-and-refraction', title: 'Light – Reflection and Refraction', status: 'upcoming', accent: '#38BDF8', summary: '3D ray diagrams, mirrors & lenses.' },
+  { number: 12, slug: 'electricity', title: 'Electricity', status: 'upcoming', accent: '#FBBF24', summary: 'Interactive 3D circuits, Ohm’s law & resistance.' },
+];

@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-bp-white: #FFFFFF;
+  --color-bp-deep-teal: #0F766E;
+  --color-bp-emerald: #10B981;
+  --color-bp-mint: #ECFDF5;
+  --color-bp-forest: #134E4A;
+  --color-bp-slate: #64748B;
+  --color-bp-mint-border: #D1FAE5;
+}
+
+:root {
+  --bp-white: #FFFFFF;
+  --bp-deep-teal: #0F766E;
+  --bp-emerald: #10B981;
+  --bp-mint-white: #ECFDF5;
+  --bp-forest-teal: #134E4A;
+  --bp-slate-grey: #64748B;
+  --bp-mint-border: #D1FAE5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--bp-white);
+    color: var(--bp-forest-teal);
+  }
+
+  body {
+    background-color: var(--bp-white);
+    color: var(--bp-forest-teal);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--bp-forest-teal);
+  }
+}
+
+/* Unified White + Mint Educational Surface */
+.bp-page,
+.science-light-theme,
+.math-grid-bg {
+  background-color: var(--bp-white);
+  color: var(--bp-forest-teal);
+}
+
+.bp-section-mint {
+  background-color: var(--bp-mint-white);
+  border-color: var(--bp-mint-border);
+}
+
+.bp-card,
+.science-card,
+.glass-panel {
+  background: var(--bp-white);
+  border: 1px solid var(--bp-mint-border);
+  box-shadow: 0 6px 24px -6px rgba(19, 78, 74, 0.08);
+}
+
+.bp-card-mint {
+  background: var(--bp-mint-white);
+  border: 1px solid var(--bp-mint-border);
+  box-shadow: 0 4px 18px -6px rgba(15, 118, 110, 0.08);
+}
+
+.bp-stage-box {
+  background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #ECFDF5 62%, #D1FAE5 100%);
+  border: 1px solid var(--bp-mint-border);
+  box-shadow: 0 10px 30px -10px rgba(15, 118, 110, 0.14);
+}
+
+.bp-btn-primary {
+  background-color: var(--bp-deep-teal);
+  color: var(--bp-white);
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.bp-btn-primary:hover {
+  background-color: var(--bp-forest-teal);
+}
+
+.bp-btn-secondary {
+  background-color: var(--bp-white);
+  color: var(--bp-deep-teal);
+  border: 1px solid var(--bp-mint-border);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.bp-btn-secondary:hover {
+  background-color: var(--bp-mint-white);
+  border-color: var(--bp-emerald);
+}
+
+.bp-badge {
+  background-color: var(--bp-mint-white);
+  color: var(--bp-deep-teal);
+  border: 1px solid var(--bp-mint-border);
+}
+
+/* Crisp KaTeX formulas on White & Mint surfaces */
+.katex,
+.science-light-theme .katex {
+  font-size: 1.08em;
+  color: var(--bp-forest-teal);
+}

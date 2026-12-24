@@ -1,0 +1,4 @@
+{
+  "exported": [],
+  "notes": "Register browser-generated .glb paths here (e.g. '/models/equipment/bunsen_burner.glb') only when real .glb files exist in public/models/."
+}
