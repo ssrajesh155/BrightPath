@@ -14,11 +14,14 @@ export class AiApiError extends Error {
 }
 
 async function parseErrorResponse(response) {
+  const contentType = response.headers.get('content-type') || '';
   let payload = null;
-  try {
-    payload = await response.json();
-  } catch {
-    payload = null;
+  if (contentType.includes('application/json')) {
+    try {
+      payload = await response.json();
+    } catch {
+      payload = null;
+    }
   }
   const message =
     payload?.error ||
@@ -27,7 +30,9 @@ async function parseErrorResponse(response) {
       ? 'Image exceeds the 5 MB limit. Please upload a smaller JPG or PNG.'
       : response.status === 429
         ? 'Too many requests in a short time. Please wait a few seconds and try again.'
-        : `Request failed (${response.status}). Please try again.`);
+        : response.status === 502 || response.status === 503 || response.status === 504
+          ? 'BrightPath AI server is waking up or temporarily unavailable. Please wait a few seconds and try again.'
+          : `Request failed (${response.status}). Please try again.`);
 
   throw new AiApiError(message, {
     status: response.status,
@@ -36,27 +41,57 @@ async function parseErrorResponse(response) {
   });
 }
 
-async function requestJson(path, options = {}) {
-  let response;
-  try {
-    response = await fetch(`${API_BASE}${path}`, {
-      headers: {
-        'Content-Type': 'application/json',
-        ...(options.headers || {}),
-      },
-      ...options,
-    });
-  } catch {
+async function parseJsonOrThrowConfigured(response) {
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
     throw new AiApiError(
-      'Cannot reach the BrightPath Spring Boot backend right now. Make sure the backend server is running on port 8080 (or configure VITE_API_BASE_URL).',
-      { status: 0, code: 'BACKEND_UNREACHABLE' }
+      'Backend API URL is not configured for this deployment yet. Deploy the Spring Boot backend on Render and set VITE_API_BASE_URL in Vercel.',
+      { status: response.status || 503, code: 'BACKEND_NOT_CONFIGURED' }
     );
   }
-
-  if (!response.ok) {
-    await parseErrorResponse(response);
-  }
   return response.json();
+}
+
+async function requestJson(path, options = {}, { retryOnColdStart = false } = {}) {
+  const maxAttempts = retryOnColdStart ? 2 : 1;
+  let lastErr = null;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    let response;
+    try {
+      response = await fetch(`${API_BASE}${path}`, {
+        headers: {
+          'Content-Type': 'application/json',
+          ...(options.headers || {}),
+        },
+        ...options,
+      });
+    } catch {
+      lastErr = new AiApiError(
+        'Cannot reach the BrightPath Spring Boot backend right now. If hosted on Render Free Tier, wait ~30 seconds for wake-up and try again.',
+        { status: 0, code: 'BACKEND_UNREACHABLE' }
+      );
+      if (attempt < maxAttempts) {
+        await new Promise((r) => setTimeout(r, 3500));
+        continue;
+      }
+      throw lastErr;
+    }
+
+    if (!response.ok) {
+      const contentType = response.headers.get('content-type') || '';
+      const isProxyWakeup =
+        (response.status === 502 || response.status === 503 || response.status === 504) &&
+        !contentType.includes('application/json');
+      if (isProxyWakeup && attempt < maxAttempts) {
+        await new Promise((r) => setTimeout(r, 4000));
+        continue;
+      }
+      await parseErrorResponse(response);
+    }
+    return parseJsonOrThrowConfigured(response);
+  }
+  throw lastErr;
 }
 
 export function validateImageFileClient(file) {
@@ -78,14 +113,25 @@ export function validateImageFileClient(file) {
 }
 
 export function fetchAiStatus() {
-  return requestJson('/ai/status', { method: 'GET' });
+  return requestJson('/ai/status', { method: 'GET' }, { retryOnColdStart: true });
+}
+
+export function warmupAiBackend() {
+  // Lightweight warmup when a student opens the site so cold Render instances begin booting early.
+  if (typeof window === 'undefined') return;
+  if (!import.meta.env.VITE_API_BASE_URL && !import.meta.env.DEV) return;
+  fetch(`${API_BASE}/ai/status`, { method: 'GET' }).catch(() => {});
 }
 
 export function sendAiChat(payload) {
-  return requestJson('/ai/chat', {
-    method: 'POST',
-    body: JSON.stringify(payload),
-  });
+  return requestJson(
+    '/ai/chat',
+    {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    },
+    { retryOnColdStart: true }
+  );
 }
 
 export async function sendAiImageQuestion({
@@ -129,7 +175,7 @@ export async function sendAiImageQuestion({
   if (!response.ok) {
     await parseErrorResponse(response);
   }
-  return response.json();
+  return parseJsonOrThrowConfigured(response);
 }
 
 export function regenerateAiAnswer(payload) {

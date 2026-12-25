@@ -121,6 +121,7 @@ export function AiChatWorkspace({
   }, [initialMode]);
 
   const loadStatusAndHistory = useCallback(async () => {
+    setStatusError('');
     try {
       const [statusRes, historyRes] = await Promise.all([
         fetchAiStatus().catch((err) => {

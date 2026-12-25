@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: brightpath-backend
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health
+    autoDeploy: true
+    envVars:
+      - key: AI_ENABLED
+        value: "true"
+      - key: AI_PROVIDER
+        value: "groq"
+      - key: GROQ_MODEL
+        value: "openai/gpt-oss-120b"
+      - key: GROQ_VISION_MODEL
+        value: "qwen/qwen3.8-27b"
+      - key: AI_RATE_LIMIT_PER_MINUTE
+        value: "20"
+      - key: DB_POOL_SIZE
+        value: "5"
+      - key: CORS_ORIGINS
+        value: "https://brightpath-sage.vercel.app"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false

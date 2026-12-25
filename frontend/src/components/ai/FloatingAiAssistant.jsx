@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Maximize2, MessageCircleQuestion, Sparkles, X } from 'lucide-react';
 import { AiChatWorkspace } from './AiChatWorkspace';
+import { warmupAiBackend } from '../../services/aiService';
 
 function deriveRouteContext(pathname) {
   if (!pathname) {
@@ -73,6 +74,10 @@ function deriveRouteContext(pathname) {
 export function FloatingAiAssistant() {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    warmupAiBackend();
+  }, []);
 
   const routeContext = useMemo(() => deriveRouteContext(pathname), [pathname]);
 

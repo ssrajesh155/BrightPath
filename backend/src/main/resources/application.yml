@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 spring:
   application:
@@ -15,6 +15,10 @@ spring:
     username: ${DB_USERNAME:root}
     password: ${DB_PASSWORD:root}
     driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:5}
+      minimum-idle: 1
+      connection-timeout: 20000
 
   servlet:
     multipart:
@@ -41,7 +45,7 @@ management:
 
 brightpath:
   cors:
-    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,http://localhost:5180,http://127.0.0.1:5180}
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,http://localhost:5180,http://127.0.0.1:5180,https://brightpath-sage.vercel.app}
   ai:
     enabled: ${AI_ENABLED:true}
     provider: ${AI_PROVIDER:groq}
