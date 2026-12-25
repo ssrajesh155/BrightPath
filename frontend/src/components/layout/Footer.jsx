@@ -38,6 +38,9 @@ export function Footer() {
           <Link to="/classes/class-10/science" className="transition hover:text-[#0F766E]">
             Science
           </Link>
+          <Link to="/ai-tutor" className="transition hover:text-[#0F766E]">
+            AI Tutor
+          </Link>
           <a href="/#about" onClick={handleAboutClick} className="transition hover:text-[#0F766E]">
             About Us
           </a>

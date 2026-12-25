@@ -5,11 +5,21 @@ spring:
   application:
     name: brightpath-backend
 
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:backend/.env[.properties]
+
   datasource:
-    url: ${DB_URL:jdbc:mysql://localhost:3306/brightpath?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    url: ${DB_URL:jdbc:mysql://localhost:3306/brightpath?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
     username: ${DB_USERNAME:root}
     password: ${DB_PASSWORD:root}
     driver-class-name: com.mysql.cj.jdbc.Driver
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
 
   jpa:
     hibernate:
@@ -31,6 +41,20 @@ management:
 
 brightpath:
   cors:
-    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,http://localhost:5180,http://127.0.0.1:5180}
   ai:
-    enabled: false
+    enabled: ${AI_ENABLED:true}
+    provider: ${AI_PROVIDER:groq}
+    max-image-bytes: ${AI_MAX_IMAGE_BYTES:5242880}
+    rate-limit:
+      requests-per-minute: ${AI_RATE_LIMIT_PER_MINUTE:20}
+    groq:
+      api-key: ${GROQ_API_KEY:}
+      model: ${GROQ_MODEL:openai/gpt-oss-120b}
+      vision-model: ${GROQ_VISION_MODEL:qwen/qwen3.8-27b}
+      base-url: ${GROQ_BASE_URL:https://api.groq.com/openai/v1}
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      model: ${GEMINI_MODEL:gemini-2.5-flash}
+      base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta}
+      vertex-express-base-url: ${GEMINI_VERTEX_EXPRESS_BASE_URL:https://aiplatform.googleapis.com/v1/publishers/google}

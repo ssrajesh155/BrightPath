@@ -1,17 +1,49 @@
-/**
- * Future AI Doubt-Solving module interface.
- * Intentionally unimplemented until core chapter content is verified
- * and a backend AI provider is approved.
- */
-export const AI_ASSISTANT_ENABLED = false;
+import { sendAiChat } from './aiService';
+import { buildClientProgressSummary, getOrCreateStudentKey } from '../utils/studentIdentity';
 
-export const AI_CAPABILITIES_ROADMAP = [
-  'Answer student doubts in simple English',
-  'Give progressive hints without spoiling the final answer',
-  'Identify step mistakes in student practice attempts',
-  'Generate extra practice questions on weak concepts',
+export const AI_ASSISTANT_ENABLED = true;
+
+export const AI_MODES = [
+  {
+    id: 'GENERAL',
+    label: 'General AI',
+    shortDesc: 'Academics, coding, tech, GK & everyday doubts',
+  },
+  {
+    id: 'MATHS',
+    label: 'Maths Tutor',
+    shortDesc: 'All Class 10 NCERT chapters, steps, formulas & mistake checks',
+  },
+  {
+    id: 'SCIENCE',
+    label: 'Science Tutor',
+    shortDesc: 'Physics, Chemistry & Biology with equations & 3D links',
+  },
 ];
 
-export async function askAiAssistant(/* { questionCode, studentQuestion } */) {
-  throw new Error('AI Doubt Solving is not enabled yet. Planned for a future release.');
+export const AI_CAPABILITIES_ROADMAP = [
+  'Answer student doubts across Maths, Science, coding & general topics in simple English',
+  'Give progressive hints before revealing the complete solution',
+  'Identify step & calculation mistakes in student attempts',
+  'Solve printed or handwritten questions from uploaded JPG/PNG photos',
+  'Track weak topics & suggest personalised NCERT revisions',
+];
+
+export async function askAiAssistant({
+  questionCode,
+  studentQuestion,
+  mode = 'MATHS',
+  hintOnly = false,
+  pageContext = '',
+  topicSlug = '',
+}) {
+  return sendAiChat({
+    studentKey: getOrCreateStudentKey(),
+    message: studentQuestion,
+    mode,
+    hintOnly,
+    pageContext: pageContext || (questionCode ? `Question ${questionCode}` : ''),
+    topicSlug,
+    clientProgressSummary: buildClientProgressSummary(),
+  });
 }

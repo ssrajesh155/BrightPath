@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:brightpath_test;MODE=MySQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+  flyway:
+    enabled: false
+
+brightpath:
+  ai:
+    enabled: true
+    provider: gemini
+    rate-limit:
+      requests-per-minute: 25
+    gemini:
+      api-key: test-gemini-key-123
+      model: gemini-2.5-flash

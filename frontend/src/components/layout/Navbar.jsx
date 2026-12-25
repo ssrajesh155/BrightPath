@@ -6,6 +6,7 @@ const NAV_LINKS = [
   { to: '/', label: 'Home' },
   { to: '/classes/class-10/mathematics', label: 'Maths' },
   { to: '/classes/class-10/science', label: 'Science' },
+  { to: '/ai-tutor', label: 'AI Tutor' },
 ];
 
 export function Navbar() {

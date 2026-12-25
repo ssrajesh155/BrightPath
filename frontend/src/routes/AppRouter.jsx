@@ -15,6 +15,8 @@ import { ScienceChapterPage } from '../pages/ScienceChapterPage';
 import { ScienceTopicPage } from '../pages/ScienceTopicPage';
 import { ScienceSolverPage } from '../pages/ScienceSolverPage';
 import { WaterDemoPage } from '../pages/WaterDemoPage';
+import { AiAssistantPage } from '../pages/AiAssistantPage';
+import { FloatingAiAssistant } from '../components/ai/FloatingAiAssistant';
 
 export function AppRouter() {
   return (
@@ -63,6 +65,7 @@ export function AppRouter() {
               path="/classes/class-10/science/chemical-reactions-and-equations/water-molecule-demo"
               element={<WaterDemoPage />}
             />
+            <Route path="/ai-tutor" element={<AiAssistantPage />} />
 
             {/* Clean redirects from earlier Milestone 1 routes */}
             <Route path="/dashboard" element={<Navigate to="/classes/class-10" replace />} />
@@ -74,6 +77,7 @@ export function AppRouter() {
             <Route path="*" element={<HomePage />} />
           </Routes>
         </main>
+        <FloatingAiAssistant />
         <Footer />
       </div>
     </BrowserRouter>
